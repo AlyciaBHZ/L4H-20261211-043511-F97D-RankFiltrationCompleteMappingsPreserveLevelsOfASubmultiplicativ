@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be a finite semigroup and $\\ell:S\\to\\mathbb Z$ a function with $\\ell(xy)\\le\\min(\\ell(x),\\ell(y))$ for all $x,y\\in S$. If $\\alpha$ is a complete mapping of $S$ (a permutation such that $\\theta(x)=x\\alpha(x)$ is also a permutation), then $\\ell(\\alpha(x))=\\ell(x)$ and $\\ell(\\theta(x))=\\ell(x)$ for all $x\\in S$; equivalently, $\\alpha$ and $\\theta$ map each level set of $\\ell$ onto itself.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Lemma (Rank filtration), note §1: for a finite semigroup `S`, a function\n`ℓ : S → ℤ` with `ℓ(xy) ≤ min(ℓ x, ℓ y)`, a complete mapping `α` (a permutation such that\n`θ : x ↦ x α(x)` is a permutation), both `α` and `θ` preserve every level of `ℓ`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [Semigroup S] [Finite S] (ℓ : S → ℤ),\n    (∀ x y : S, ℓ (x * y) ≤ min (ℓ x) (ℓ y)) →\n    ∀ α : S ≃ S, Function.Bijective (fun x => x * α x) →\n      ∀ x : S, ℓ (α x) = ℓ x ∧ ℓ (x * α x) = ℓ x\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-dbf98401cb4e22d13a26a3f07ec490f5d86097d2",
+  "reading": {
+    "en": {
+      "contribution": "Using finiteness and injectivity, one shows that the complete mapping and its associated product map cannot increase the grading on any sublevel set, the set of elements whose grading is at most a given value, without contradicting bijectivity. Since the product of an element with its image under the complete mapping has level at most the level of the element and at most the level of that image, counting elements in sublevel sets forces equality at every level.",
+      "credit": "Proved in the note by Haobo Ma and Wenlin Zhang; the authors describe it as the sublevel-set form of Proposition 3.1 of Araújo, Bentz, Cameron, Hendrey and Kinyon.",
+      "motivation": "Diagram rank is submultiplicative, so this lemma shows that a complete mapping of a diagram monoid or rank ideal splits into complete-mapping-like pieces on each rank class. This reduces existence questions to principal factors.",
+      "statement": "Let $S$ be a finite semigroup and $\\ell:S\\to\\mathbb Z$ a function with $\\ell(xy)\\le\\min(\\ell(x),\\ell(y))$ for all $x,y\\in S$. If $\\alpha$ is a complete mapping of $S$ (a permutation such that $\\theta(x)=x\\alpha(x)$ is also a permutation), then $\\ell(\\alpha(x))=\\ell(x)$ and $\\ell(\\theta(x))=\\ell(x)$ for all $x\\in S$; equivalently, $\\alpha$ and $\\theta$ map each level set of $\\ell$ onto itself.",
+      "title": "Rank filtration: complete mappings preserve levels of a submultiplicative grading"
+    },
+    "zh": {
+      "contribution": "利用有限性与单射性,证明完全映射及其相应的乘积映射在任何下水平集(即分级值不超过某一给定值的元素集合)上都不能使分级值增大,否则与双射性矛盾。由于每个元素与其在完全映射下的像之积的层数至多为该元素的层数,也至多为该像的层数,对下水平集计数即得每一层都取等号。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 在笔记中证明;作者称其为 Araújo、Bentz、Cameron、Hendrey 与 Kinyon 的命题 3.1 的下水平集形式。",
+      "motivation": "图的秩是次乘性的,因此该引理表明图幺半群或秩理想的完全映射会分解为各秩类上的类完全映射片段,从而把存在性问题归约到主因子。",
+      "statement": "设 $S$ 为有限半群,$\\ell:S\\to\\mathbb Z$ 满足对所有 $x,y\\in S$ 有 $\\ell(xy)\\le\\min(\\ell(x),\\ell(y))$。若 $\\alpha$ 是 $S$ 的完全映射(置换,且 $\\theta(x)=x\\alpha(x)$ 也是置换),则对所有 $x\\in S$ 有 $\\ell(\\alpha(x))=\\ell(x)$ 且 $\\ell(\\theta(x))=\\ell(x)$;等价地,$\\alpha$ 与 $\\theta$ 把 $\\ell$ 的每个水平集映到自身上。",
+      "title": "秩滤过:完全映射保持次乘性分级的各层"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043511-F97D-RankFiltrationCompleteMappingsPreserveLevelsOfASubmultiplicativ",
+  "review_scope": {
+    "boundary_cases": "$S$ empty is allowed (vacuous). Constant $\\ell$ is allowed (trivial conclusion).",
+    "correspondence": {
+      "conclusion": "$\\alpha$ and $\\theta$ preserve every level of $\\ell$.",
+      "correspondence": "The statement quantifies over every finite semigroup S, every ℓ : S → ℤ with `ℓ (x * y) ≤ min (ℓ x) (ℓ y)`, and every permutation α for which x ↦ x * α x is bijective. These are exactly the lemma's hypotheses. The conclusion `ℓ (α x) = ℓ x ∧ ℓ (x * α x) = ℓ x` for all x is the same as saying α and θ map every level set of ℓ onto itself. That is the meaning of 'preserve every level', and nothing is added or dropped.",
+      "definitions": "Complete mapping: a permutation $\\alpha$ of $S$ such that $\\theta(x)=x\\alpha(x)$ is a permutation. 'Preserve every level' means $\\ell(\\alpha(x))=\\ell(x)$ and $\\ell(\\theta(x))=\\ell(x)$ for all $x$ (equivalently each level set is mapped onto itself).",
+      "hypotheses": "$S$ finite; $\\ell(xy)\\le\\min(\\ell(x),\\ell(y))$ for all $x,y$; $\\alpha$ bijective and $x\\mapsto x\\alpha(x)$ bijective.",
+      "reviewer": "site-review-9VMIn93Jf0Xqxe-CG4aI0nPkjVgWScybgLz6VQTlDEk",
+      "scope": "Original curated target direct-a25baf86c69052f3e543aa3e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $S$ be a finite semigroup and $\\ell:S\\to\\mathbb Z$ a function with $\\ell(xy)\\le\\min(\\ell(x),\\ell(y))$ for all $x,y\\in S$. If $\\alpha$ is a complete mapping of $S$ (a permutation such that $\\theta(x)=x\\alpha(x)$ is also a permutation), then $\\ell(\\alpha(x))=\\ell(x)$ and $\\ell(\\theta(x))=\\ell(x)$ for all $x\\in S$; equivalently, $\\alpha$ and $\\theta$ map each level set of $\\ell$ onto itself."
+    },
+    "dependencies": "Only finiteness and injectivity; sublevel-set form of ABCHK Proposition 3.1.",
+    "domains": "$S$ a finite semigroup, $\\ell:S\\to\\mathbb Z$, $\\alpha$ a permutation of $S$, $x\\in S$.",
+    "nonvacuity": "Diagram rank on $\\B_n$ satisfies the inequality (note, proof of the lemma) and $\\B_4$ has complete mappings (Theorem, part 1); also any finite group with a complete mapping and constant $\\ell$.",
+    "preparer": "site-publication-dbf98401cb4e22d13a26a3f07ec490f5d86097d2",
+    "reviewer": "site-review-9VMIn93Jf0Xqxe-CG4aI0nPkjVgWScybgLz6VQTlDEk",
+    "source_sha256": "7f954c0f1cdda25d659fe6a4bfefde0330a50bec4a5fa73925a3456bb5baad35",
+    "target_digest": "1bad65d5bc541fd08b2a05b1127bebf955b322de255a78d5a17d362e179f6f8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 59",
+    "path": "README.md",
+    "prior_credit": "Proved in the note by Haobo Ma and Wenlin Zhang; the authors describe it as the sublevel-set form of Proposition 3.1 of Araújo, Bentz, Cameron, Hendrey and Kinyon.",
+    "revision": "dbf98401cb4e22d13a26a3f07ec490f5d86097d2",
+    "sha256": "7f954c0f1cdda25d659fe6a4bfefde0330a50bec4a5fa73925a3456bb5baad35"
+  },
+  "source_digest": "7f954c0f1cdda25d659fe6a4bfefde0330a50bec4a5fa73925a3456bb5baad35",
+  "sources": {
+    "README.md": {
+      "sha256": "7f954c0f1cdda25d659fe6a4bfefde0330a50bec4a5fa73925a3456bb5baad35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Lemma (Rank filtration), note §1: for a finite semigroup `S`, a function\n`ℓ : S → ℤ` with `ℓ(xy) ≤ min(ℓ x, ℓ y)`, a complete mapping `α` (a permutation such that\n`θ : x ↦ x α(x)` is a permutation), both `α` and `θ` preserve every level of `ℓ`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [Semigroup S] [Finite S] (ℓ : S → ℤ),\n    (∀ x y : S, ℓ (x * y) ≤ min (ℓ x) (ℓ y)) →\n    ∀ α : S ≃ S, Function.Bijective (fun x => x * α x) →\n      ∀ x : S, ℓ (α x) = ℓ x ∧ ℓ (x * α x) = ℓ x\n",
+    "state": "preparing",
+    "target_digest": "1bad65d5bc541fd08b2a05b1127bebf955b322de255a78d5a17d362e179f6f8b"
+  },
+  "target_id": "proposition"
+}
